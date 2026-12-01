@@ -1,6 +1,6 @@
 # 第 06 章数据容器
 
-# 1. 列表
+# 1. 列表 list
 # 列表可以用一个变量按顺序保存多笔消费。
 
 # expenses = [7.5, 10, 2]
@@ -146,4 +146,68 @@
 5. 打印完整列表。
 """
 
-ages = [21, 25, 21, 23, 22, 20]
+# ages = [21, 25, 21, 23, 22, 20]
+# ages.append(31)
+# print(ages)
+# ages.extend([29, 33, 30])
+# print(ages[0])  # 第一项
+# print(ages[-1])  # 最后一项
+# print(ages.index(31))  # 31 的下标
+# print(ages)  # 完整列表
+
+
+# while 按下标逐项读取列表，再用 for 直接遍历元素。
+
+#while 用下标逐项读取。
+# expenses = [7.5, 15, 12, 2]
+# expenses = []
+# index = 0
+# while index < len(expenses):
+#     print(expenses[index])
+#     index += 1
+
+# # for 直接拿到元素。
+# for amount in expenses:
+#     print(amount)
+
+
+# for 配合 if，把列表里的偶数筛选到一个新列表中。
+# numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+# even_numbers = []
+
+# for number in numbers:
+#     if number % 2 == 0:
+#         # 在这里把 number 加到 even_numbers 末尾
+#         even_numbers.append(number)
+# print(even_numbers)
+
+# while 做同一道题。
+# numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+# even_numbers_while = []
+# index = 0
+
+# while index < len(numbers):
+#     number = numbers[index]
+#     if number % 2 == 0:
+#         # 把当前数字追加到 even_numbers_while
+#         even_numbers_while.append(number)
+#     # 把 index 加 1
+#     index += 1
+
+# print(even_numbers_while)
+
+
+# list()
+# list() 是 Python 自带的函数，用来创建列表。看括号里有没有传入内容。
+# 不传参数，它会创建一个空列表，和写 [] 一样。
+
+expenses = list()
+print(expenses)  # []
+
+expenses.append(15)
+print(expenses)  # [15]
+
+# 传入能逐个取出元素的对象，它会把取出的元素放进一个新列表。
+print(list((7.5, 10, 2)))  # [7.5, 10, 2]
+print(list("abc"))         # ['a', 'b', 'c']
+print(list(range(1, 4)))   # [1, 2, 3]
